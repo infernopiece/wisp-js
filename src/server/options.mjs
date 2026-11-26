@@ -5,8 +5,8 @@ export const options = {
   port_blacklist: null,
   port_whitelist: null,
   allow_direct_ip: true,
-  allow_private_ips: false,
-  allow_loopback_ips: false,
+  allow_private_ips: true,
+  allow_loopback_ips: true,
   
   //client connection restrictions
   client_ip_blacklist: null, //not implemented!
