@@ -9,7 +9,7 @@ import { createRequire } from "module";
 import { Command } from "commander";
 
 //find own program version from package.json
-//https://stackoverflow.com
+//https://stackoverflow.com/a/76782867/21330993
 const package_json = createRequire(import.meta.url)("./../../package.json");
 const version = package_json.version;
 
@@ -21,7 +21,7 @@ program
   .version(version);
 
 program
-  .option("-H, --host <host>", "The hostname the server will listen on.", "0.0.0.0")
+  .option("-H, --host <host>", "The hostname the server will listen on.", "127.0.0.1")
   .option("-P, --port <port>", "The port number to run the server on.", parseInt(process.env.PORT || "5001"))
   .option("-L, --logging <log_level>", "The log level to use. This is either DEBUG, INFO, WARN, ERROR, or NONE.", "INFO")
   .option("-S, --static <static_dir>", "The directory to serve static files from. (optional)")
@@ -62,9 +62,6 @@ if (opts.options) {
   for  (let [key, value] of Object.entries(opts.options))
     wisp.options[key] = value;
 }
-
-// Force Wisp v1 for compatibility with Epoxy/Libcurl transports
-wisp.options.wisp_version = 1;
 
 //start the wisp server 
 const mime_types = {
